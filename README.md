@@ -48,3 +48,4 @@ npm run build
 - `src/components/` : Composants UI, incluant le Dashboard de simulation et les panneaux (MiniMap, Graphiques).
 - `src/App.tsx` : Point d'entrée et gestion du routage React Router.
 "# robotique" 
+"# robotique" 
