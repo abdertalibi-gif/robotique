@@ -1,0 +1,29 @@
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Caches Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Modèle Deep Learning volumineux (à télécharger manuellement)
+models/dnn/*.pb
+models/dnn/*.pbtxt
+models/dnn/*.tar.gz
+models/dnn/*.onnx
+
+# Images générées par l'application
+results/*
+!results/.gitkeep
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives
+*.zip
