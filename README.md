@@ -86,52 +86,8 @@ Ce projet s'articule autour de deux axes fondamentaux de la robotique autonome m
 
 ---
 
-<a id="project-01--simulation-dun-robot-mobile"></a>
-## Project 01 — Simulation d'un Robot Mobile
-
-<a id="contexte-et-modelisation-cinematique"></a>
-### Contexte et Modélisation Cinématique
-
-Le **Projet 01** s'intéresse à la modélisation cinématique, à la navigation odométrique et à la simulation trajectorielle d'un **robot mobile à deux roues motrices indépendantes** (entraînement différentiel) avec roulette folle (*caster wheel*) pour la stabilité.
-
-#### Cinématique Différentielle
-
-Soit un repère global $(O, \vec{X}, \vec{Y})$ et la posture du robot définie par le vecteur d'état :
-$$X(t) = \begin{bmatrix} x(t) \\ y(t) \\ \theta(t) \end{bmatrix}$$
-
-Pour un robot différentiel d'entraxe $D$ avec des roues de rayon $R_r$, les vitesses linéaires $v(t)$ et angulaires $\omega(t)$ s'expriment à partir des vitesses de rotation des roues gauche $\omega_g$ et droite $\omega_d$ :
-$$v(t) = R_r \cdot \frac{\omega_d(t) + \omega_g(t)}{2}, \qquad \omega(t) = R_r \cdot \frac{\omega_d(t) - \omega_g(t)}{D}$$
-
-Le modèle cinématique direct discret (intégration d'Euler à pas de temps $\Delta t$) s'écrit :
-$$\begin{cases}
-x(t + \Delta t) = x(t) + v(t) \cdot \cos\left(\theta(t) + \frac{\omega(t) \cdot \Delta t}{2}\right) \cdot \Delta t \\
-y(t + \Delta t) = y(t) + v(t) \cdot \sin\left(\theta(t) + \frac{\omega(t) \cdot \Delta t}{2}\right) \cdot \Delta t \\
-\theta(t + \Delta t) = \theta(t) + \omega(t) \cdot \Delta t
-\end{cases}$$
-
-<a id="parametres-physiques-et-contraintes"></a>
-### Paramètres Physiques et Contraintes
-
-Les paramètres théoriques cibles de dimensionnement pour le robot mobile sont les suivants :
-
-| Paramètre | Symbole | Valeur Théorique | Unité | Description Physique |
-|:----------|:-------:|:----------------:|:-----:|:---------------------|
-| **Pas d'échantillonnage temporel** | $\Delta t$ | `0.1` | $\text{s}$ | Intervalle d'intégration discrète de l'odométrie |
-| **Entraxe des roues** | $D$ | `0.05` | $\text{m}$ | Distance entre les points de contact des deux roues |
-| **Rayon des roues motrices** | $R_r$ | `0.05` | $\text{m}$ | Rayon nominal des roues motrices gauche et droite |
-| **Rayon de la roulette folle** | $R_0$ | `0.02` | $\text{m}$ | Rayon de la roue d'appui omnidirectionnelle |
-| **Vitesse angulaire maximale** | $\omega_{0\text{Max}}$ | `10.0` | $\text{rad/s}$ | Saturation maximale de la vitesse de consigne des moteurs |
-| **Accélération angulaire maximale** | $\Delta\omega_{0\text{Max}}$ | `2.0` | $\text{rad/s}^2$ | Limitation d'accélération pour éviter le patinage |
-
-<a id="statut-de-verification-dans-le-depot"></a>
-### Statut de Vérification dans le Dépôt
-
-> **Audit de traçabilité :** Dans l'instantané actuel du dépôt Git, les fichiers sources du simulateur de robot mobile font l'objet d'un module en cours de finalisation et d'intégration. La brique de vision **RobotVisionAI** est conçue pour constituer le module de **perception environnementale** en amont de la boucle de commande de ce robot.
-
----
-
-<a id="project-02--robotvisionai"></a>
-## Project 02 — RobotVisionAI
+<a id="project-01--robotvisionai"></a>
+## Project 01 — RobotVisionAI
 
 **RobotVisionAI (`v3.0.0`)** est une application complète et modulaire de vision par ordinateur démontrant comment un système intelligent acquiert, traite et interprète son flux sensoriel visuel.
 
