@@ -5,7 +5,6 @@ Capture le flux vidéo depuis la webcam (ou autre source) en arrière-plan
 dans un thread dédié sans bloquer l'interface graphique Tkinter.
 Fournit une synchronisation thread-safe avec un verrou (Lock).
 """
-
 import logging
 import threading
 import time

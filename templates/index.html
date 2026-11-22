@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RobotVision AI - Détection d'objets avec OpenCV et Python</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2332'/><circle cx='50' cy='50' r='26' fill='none' stroke='%233b82f6' stroke-width='8'/><circle cx='50' cy='50' r='8' fill='%2322c55e'/></svg>">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2332'/><circle cx='50' cy='50' r='26' fill='none' stroke='%233b82f6' stroke-width='8'/><circle cx='50' cy='50' r='8' fill='%2322c55e'/></svg>">
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="app-container">
         <!-- En-tête -->
@@ -42,41 +45,41 @@
                         <div class="button-group">
                             <div class="button-row">
                                 <button id="btn-open-image" class="btn btn-primary" type="button"
-                                        title="Ouvrir une image locale">
+                                    title="Ouvrir une image locale">
                                     <span class="btn-icon">📁</span>
                                     Image
                                 </button>
                                 <button id="btn-open-video" class="btn btn-primary" type="button"
-                                        title="Ouvrir une vidéo locale (MP4, WebM, OGG)">
+                                    title="Ouvrir une vidéo locale (MP4, WebM, OGG)">
                                     <span class="btn-icon">🎞️</span>
                                     Vidéo
                                 </button>
                             </div>
                             <div class="button-row">
                                 <button id="btn-start-camera" class="btn btn-success" type="button"
-                                        title="Activer la caméra">
+                                    title="Activer la caméra">
                                     <span class="btn-icon">📹</span>
                                     Caméra
                                 </button>
                                 <button id="btn-detect" class="btn btn-purple" type="button" disabled
-                                        title="Détecter les objets sur la source active">
+                                    title="Détecter les objets sur la source active">
                                     <span class="btn-icon">🔍</span>
                                     Détecter
                                 </button>
                             </div>
                             <button id="btn-continuous" class="btn btn-secondary" type="button" disabled
-                                    title="Détection répétée sur le flux caméra ou vidéo">
+                                title="Détection répétée sur le flux caméra ou vidéo">
                                 <span class="btn-icon">⚡</span>
                                 Détection continue : OFF
                             </button>
                             <div class="button-row">
                                 <button id="btn-stop-camera" class="btn btn-danger" type="button" disabled
-                                        title="Arrêter la caméra ou la vidéo">
+                                    title="Arrêter la caméra ou la vidéo">
                                     <span class="btn-icon">⏹️</span>
                                     Arrêter
                                 </button>
                                 <button id="btn-save" class="btn btn-secondary" type="button" disabled
-                                        title="Télécharger l'image annotée sur l'ordinateur">
+                                    title="Télécharger l'image annotée sur l'ordinateur">
                                     <span class="btn-icon">💾</span>
                                     Enregistrer
                                 </button>
@@ -99,13 +102,12 @@
                                 </label>
                                 <span class="threshold-value" id="threshold-value">50 %</span>
                             </div>
-                            <input type="range" id="threshold-range" class="threshold-range"
-                                   min="0.05" max="0.95" step="0.05" value="0.5" disabled>
+                            <input type="range" id="threshold-range" class="threshold-range" min="0.05" max="0.95"
+                                step="0.05" value="0.5" disabled>
                             <p class="threshold-hint" id="threshold-hint">
                                 Le seuil ne s'applique qu'aux probabilités du modèle Deep Learning.
                             </p>
                         </div>
-
                         <!-- Statut du flux -->
                         <div class="status-section">
                             <div class="status-indicator">
@@ -114,7 +116,6 @@
                             </div>
                             <p class="stream-info" id="stream-info">Aucune source active.</p>
                         </div>
-
                         <!-- Informations modèle -->
                         <div class="info-card">
                             <h3>Informations sur le modèle</h3>
@@ -149,7 +150,6 @@
                         </details>
                     </div>
                 </section>
-
                 <!-- Colonne centrale : aperçu -->
                 <section class="panel center-panel">
                     <div class="panel-header">
@@ -160,7 +160,6 @@
                             <span class="preview-fps" id="preview-fps">-- FPS</span>
                         </div>
                     </div>
-
                     <div class="preview-toolbar">
                         <label class="compare-toggle" title="Comparer l'image d'origine et l'image annotée">
                             <input type="checkbox" id="compare-enabled" disabled>
@@ -168,7 +167,6 @@
                         </label>
                         <span class="preview-source" id="preview-source">Aucune source</span>
                     </div>
-
                     <div class="panel-body preview-container" id="preview-container">
                         <div class="placeholder" id="placeholder">
                             <div class="placeholder-icon">📷</div>
@@ -176,25 +174,25 @@
                             <p class="placeholder-hint">Ouvrez une image, une vidéo ou activez la caméra</p>
                         </div>
                         <img id="image-preview" src="" alt="Image annotée" style="display: none;">
-                        <img id="original-preview" src="" alt="Image originale" class="original-preview" style="display: none;">
-                        <video id="camera-video" autoplay playsinline muted aria-label="Aperçu de la caméra" style="display: none;"></video>
-                        <video id="video-file" playsinline muted loop aria-label="Aperçu de la vidéo" style="display: none;"></video>
+                        <img id="original-preview" src="" alt="Image originale" class="original-preview"
+                            style="display: none;">
+                        <video id="camera-video" autoplay playsinline muted aria-label="Aperçu de la caméra"
+                            style="display: none;"></video>
+                        <video id="video-file" playsinline muted loop aria-label="Aperçu de la vidéo"
+                            style="display: none;"></video>
                         <canvas id="overlay-canvas" aria-hidden="true"></canvas>
-
                         <div class="preview-loading" id="preview-loading" hidden>
                             <span class="loading"></span>
                             <span>Analyse en cours...</span>
                         </div>
-
                         <div class="compare-controls" id="compare-controls" hidden>
                             <span class="compare-label left">Original</span>
                             <input type="range" id="compare-slider" min="0" max="100" value="50"
-                                   aria-label="Position de la comparaison original / annoté">
+                                aria-label="Position de la comparaison original / annoté">
                             <span class="compare-label right">Annoté</span>
                         </div>
                     </div>
                 </section>
-
                 <!-- Colonne droite : résultats -->
                 <section class="panel right-panel">
                     <div class="panel-header">
@@ -210,14 +208,12 @@
                                 <p>Aucune détection pour le moment</p>
                             </div>
                         </div>
-
                         <div class="detection-details">
                             <h3>Détails</h3>
                             <div class="details-content" id="details-content">
                                 <p class="muted">Les détails apparaîtront ici après détection.</p>
                             </div>
                         </div>
-
                         <div class="export-section">
                             <h3>Exporter</h3>
                             <div class="export-buttons">
@@ -273,7 +269,7 @@
                         <div class="chart-wrapper">
                             <h3>Détections par analyse (12 dernières)</h3>
                             <canvas id="stats-chart" height="140" role="img"
-                                    aria-label="Graphique du nombre de détections par analyse"></canvas>
+                                aria-label="Graphique du nombre de détections par analyse"></canvas>
                         </div>
                         <div class="history-wrapper">
                             <h3>Historique</h3>
@@ -299,4 +295,5 @@
 
     <script src="/static/js/app.js"></script>
 </body>
+
 </html>
