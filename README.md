@@ -82,8 +82,7 @@ Ce projet s'articule autour de deux axes fondamentaux de la robotique autonome m
 
 | # | Projet | Discipline | Statut dans le Dépôt | Pile Technologique | Point d'Entrée |
 |:-:|:-------|:-----------|:--------------------:|:-------------------|:---------------|
-| **01** | **Simulation d'un Robot Mobile** | Robotique Mobile & Cinématique Différentielle | ⚠️ *Spécifié scientifiquement / code en cours d'intégration* | Python, Modélisation Numérique, Kinematics | Section 3 |
-| **02** | **RobotVisionAI (`v3.0.0`)** | Vision par Ordinateur & Détection d'Objets IA | ✅ **Complet, Testé & Fonctionnel** | Node.js 22, TypeScript, Express, OpenCV WASM, TensorFlow.js, HTML5/CSS3 Canvas | `npm run dev` (Port 3000) |
+| **1** | **RobotVisionAI (`v3.0.0`)** | Vision par Ordinateur & Détection d'Objets IA | ✅ **Complet, Testé & Fonctionnel** | Node.js 22, TypeScript, Express, OpenCV WASM, TensorFlow.js, HTML5/CSS3 Canvas | `npm run dev` (Port 3000) |
 
 ---
 
