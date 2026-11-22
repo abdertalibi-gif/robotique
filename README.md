@@ -5,12 +5,13 @@
   <tr>
     <td align="center" bgcolor="#0a1128" width="980">
       <br />
-      <h1><code>&nbsp;ROBOTIQUE &amp; ARTIFICIAL INTELLIGENCE&nbsp;</code></h1>
-      <h3><strong>ROBOTIQUE &amp; AI</strong></h3>
-      <p><em>Robotics Simulation, Computer Vision &amp; Intelligent Autonomous Systems</em></p>
+      <h1><code>&nbsp;ROBOTVISION AI&nbsp;</code></h1>
+      <h3><strong>Computer Vision &amp; Deep Learning Object Detection</strong></h3>
+      <p><em>Perception Visuelle Artificielle, OpenCV, Haar Cascades, SSD MobileNet V2 &amp; TensorFlow</em></p>
       <p>
-        Projet universitaire et technique d'ingénierie combinant simulation robotique,
-        vision par ordinateur temps réel, intelligence artificielle (Deep Learning) et systèmes autonomes.
+        Application complète de vision par ordinateur temps réel combinant vision classique (Haar, HOG+SVM)
+        et réseaux de neurones convolutionnels profonds (SSD MobileNet V2 sur 80 classes COCO),
+        déployable via interface Web réactive (Express + TypeScript) avec API REST d'inférence haute performance.
       </p>
       <p>
         <img src="https://img.shields.io/badge/Repository-abdertalibi--gif%2Frobotique-0a1128?style=for-the-badge&logo=github&logoColor=06b6d4&labelColor=121d3a&color=0ea5e9" alt="Repository" />
@@ -26,14 +27,17 @@
 </table>
 
 <p>
-  <a href="#a-propos--about-the-repository">À Propos</a> •
-  <a href="#projets--projects-overview">Projets</a> •
-  <a href="#project-01--simulation-dun-robot-mobile">Projet 01 (Robot Mobile)</a> •
-  <a href="#project-02--robotvisionai">Projet 02 (RobotVisionAI)</a> •
+  <a href="#a-propos--about-robotvisionai">À Propos</a> •
+  <a href="#chaine-de-perception">Chaîne de Perception</a> •
+  <a href="#moteurs-de-detection-et-transparence-des-scores">Moteurs de Détection</a> •
   <a href="#architecture-technique">Architecture</a> •
+  <a href="#entrainement-vs-inference--google-colab">Entraînement vs Inférence</a> •
+  <a href="#interface-utilisateur">Interface Utilisateur</a> •
+  <a href="#galerie-decrans--mesures">Galerie &amp; Mesures</a> •
   <a href="#technologies--outils">Technologies</a> •
   <a href="#installation--demarrage-rapide">Démarrage Rapide</a> •
   <a href="#structure-du-depot">Structure</a> •
+  <a href="#perspectives--evolutions-futures">Perspectives</a> •
   <a href="#auteur--author">Auteur</a>
 </p>
 
@@ -43,56 +47,40 @@
 
 ## Sommaire / Table of Contents
 
-1. [À Propos / About the Repository](#a-propos--about-the-repository)
-2. [Projets / Projects Overview](#projets--projects-overview)
-3. [Project 01 — Simulation d'un Robot Mobile (Mobile Robot Simulation)](#project-01--simulation-dun-robot-mobile)
-   - [Contexte et Modélisation Cinématique](#contexte-et-modelisation-cinematique)
-   - [Paramètres Physiques et Contraintes](#parametres-physiques-et-contraintes)
-   - [Statut de Vérification dans le Dépôt](#statut-de-verification-dans-le-depot)
-4. [Project 02 — RobotVisionAI (`v3.0.0`)](#project-02--robotvisionai)
-   - [Objectifs et Chaîne de Perception](#objectifs-et-chaine-de-perception)
-   - [Moteurs de Détection et Transparence des Scores](#moteurs-de-detection-et-transparence-des-scores)
-   - [Architecture Technique et Pipeline d'Analyse](#architecture-technique)
-   - [Entraînement vs Inférence & Google Colab](#entrainement-vs-inference--google-colab)
-   - [Fonctionnalités de l'Interface Utilisateur](#fonctionnalites-de-linterface-utilisateur)
-   - [Galerie d'Écrans & Mesures](#galerie-decrans--mesures)
-5. [Technologies & Outils](#technologies--outils)
-6. [Installation & Démarrage Rapide](#installation--demarrage-rapide)
-7. [Structure du Dépôt](#structure-du-depot)
-8. [Perspectives & Évolutions Futures](#perspectives--evolutions-futures)
-9. [Auteur / Author](#auteur--author)
+1. [À Propos / About RobotVisionAI](#a-propos--about-robotvisionai)
+2. [Chaîne de Perception Visuelle](#chaine-de-perception)
+3. [Moteurs de Détection et Transparence des Scores](#moteurs-de-detection-et-transparence-des-scores)
+4. [Architecture Technique et Pipeline d'Analyse](#architecture-technique)
+5. [Entraînement vs Inférence & Google Colab](#entrainement-vs-inference--google-colab)
+6. [Fonctionnalités de l'Interface Utilisateur](#interface-utilisateur)
+7. [Galerie d'Écrans & Mesures Expérimentales](#galerie-decrans--mesures)
+8. [Technologies & Outils](#technologies--outils)
+9. [Installation & Démarrage Rapide](#installation--demarrage-rapide)
+10. [Structure du Dépôt](#structure-du-depot)
+11. [Perspectives & Évolutions Futures](#perspectives--evolutions-futures)
+12. [Auteur / Author](#auteur--author)
 
 ---
 
-<a id="a-propos--about-the-repository"></a>
-## À Propos / About the Repository
+<a id="a-propos--about-robotvisionai"></a>
+## À Propos / About RobotVisionAI
 
-Le dépôt **`abdertalibi-gif/robotique`** rassemble les travaux de recherche, de modélisation et de développement réalisés dans le cadre du **Master 1 — Sciences des Données et Intelligence Artificielle (SDIA)** à l'**Université Moulay Ismaïl — Faculté des Sciences de Meknès, Maroc**.
+**RobotVisionAI (`v3.0.0`)** est une application complète et modulaire de vision par ordinateur développée dans le cadre du **Master 1 — Sciences des Données et Intelligence Artificielle (SDIA)** à l'**Université Moulay Ismaïl — Faculté des Sciences de Meknès, Maroc**.
 
-Ce projet s'articule autour de deux axes fondamentaux de la robotique autonome moderne :
+Ce projet démontre comment concevoir une chaîne de perception visuelle artificielle robuste et rigoureuse pour l'analyse d'images, de vidéos et de flux caméra en temps réel. Il articule deux approches fondamentales de la vision artificielle :
 
-1. **Modélisation et Navigation Robotique (Projet 01) :** Simulation scientifique d'un robot mobile à roues différentielles, intégrant la cinématique directe/inverse et le contrôle sous contraintes physiques.
-2. **Perception Visuelle et Intelligence Artificielle (Projet 02 — `RobotVisionAI`) :** Application complète de vision par ordinateur en temps réel combinant vision classique (Haar Cascades) et réseaux de neurones profonds (**SSD MobileNet V2 / COCO 80 classes**), déployable via interface Web réactive (FastAPI / Express + TypeScript) et bureau.
-3. **Formalisation des Connaissances (`rapport/`) :** Contient également le rapport académique complet en LaTeX/PDF sur les *Logiques de Description et Ontologies (Owlready2)* appliqué à la représentation formelle du monde robotique (`rapport/main.pdf`).
-
----
-
-<a id="projets--projects-overview"></a>
-## Projets / Projects Overview
-
-| # | Projet | Discipline | Statut dans le Dépôt | Pile Technologique | Point d'Entrée |
-|:-:|:-------|:-----------|:--------------------:|:-------------------|:---------------|
-| **1** | **RobotVisionAI (`v3.0.0`)** | Vision par Ordinateur & Détection d'Objets IA | ✅ **Complet, Testé & Fonctionnel** | Node.js 22, TypeScript, Express, OpenCV WASM, TensorFlow.js, HTML5/CSS3 Canvas | `npm run dev` (Port 3000) |
+1. **La Vision par Ordinateur Classique (Descripteurs & Cascades) :**
+   - Détection faciale et oculaire basée sur les classifieurs en cascade de Haar (méthode de Viola-Jones).
+   - Détection de piétons basée sur les histogrammes de gradients orientés (HOG) associés à un classifieur linéaire SVM (*Support Vector Machine*).
+2. **L'Apprentissage Profond (Deep Learning End-to-End) :**
+   - Inférence temps réel par réseau convolutionnel pré-entraîné **SSD MobileNet V2** (*Single Shot MultiBox Detector*) capable d'identifier et localiser **80 classes d'objets** du benchmark COCO (personnes, véhicules, animaux, objets de l'environnement).
+3. **Formalisation des Connaissances (`rapport/`) :**
+   - Intègre également le rapport académique complet en LaTeX/PDF sur les *Logiques de Description et Ontologies (Owlready2)* appliqué à la modélisation sémantique formelle (`rapport/main.pdf`).
 
 ---
 
-<a id="project-01--robotvisionai"></a>
-## Project 01 — RobotVisionAI
-
-**RobotVisionAI (`v3.0.0`)** est une application complète et modulaire de vision par ordinateur démontrant comment un système intelligent acquiert, traite et interprète son flux sensoriel visuel.
-
-<a id="objectifs-et-chaine-de-perception"></a>
-### Objectifs et Chaîne de Perception
+<a id="chaine-de-perception"></a>
+## Chaîne de Perception Visuelle
 
 ```text
   ┌─────────────────┐       ┌──────────────────────┐       ┌────────────────────────┐       ┌──────────────────┐
@@ -103,13 +91,15 @@ Ce projet s'articule autour de deux axes fondamentaux de la robotique autonome m
   └─────────────────┘       └──────────────────────┘       └────────────────────────┘       └──────────────────┘
 ```
 
-- **Perception vs Action :** Conformément au rapport d'audit (`docs/RAPPORT_AUDIT.md`), l'application se concentre rigoureusement sur la perception et la détection d'objets sans inventer d'ordres moteurs matériels.
-- **Support multi-source :** Traite des images fixes locales (`PNG`, `JPEG`, `WebP`, `BMP`), des fichiers vidéo (`MP4`, `WebM`, `OGG`) et le flux direct de la caméra via l'API standard `navigator.mediaDevices.getUserMedia`.
+- **Perception vs Action :** Conformément au rapport d'audit technique (`docs/RAPPORT_AUDIT.md`), l'application se concentre rigoureusement sur la perception et la détection d'objets sans inventer d'ordres moteurs matériels non branchés.
+- **Support Multi-Sources :** Traitement unifié d'images fixes locales (`PNG`, `JPEG`, `WebP`, `BMP`), de fichiers vidéo (`MP4`, `WebM`, `OGG`) et du flux direct de la caméra via l'API HTML5 standard `navigator.mediaDevices.getUserMedia`.
+
+---
 
 <a id="moteurs-de-detection-et-transparence-des-scores"></a>
-### Moteurs de Détection et Transparence des Scores
+## Moteurs de Détection et Transparence des Scores
 
-RobotVisionAI applique une politique stricte d'**honnêteté scientifique** dans l'affichage des mesures : aucun pourcentage de confiance n'est simulé lorsque le modèle sous-jacent ne produit pas de probabilité étalonnée.
+RobotVisionAI applique une politique stricte d'**honnêteté scientifique** dans l'affichage des métriques : aucun pourcentage de confiance n'est simulé lorsque le modèle sous-jacent ne produit pas de probabilité étalonnée.
 
 | Détecteur | Famille | Cibles Détectées | Nature du Score (`score_kind`) | Affichage dans l'Interface | Seuil Réglable ? |
 |:----------|:--------|:-----------------|:------------------------------:|:--------------------------:|:----------------:|
@@ -119,14 +109,14 @@ RobotVisionAI applique une politique stricte d'**honnêteté scientifique** dans
 | **SSD MobileNet V2 (COCO)** | Deep Learning | **80 classes COCO** (traduites en français) | `probability` | `98.4 %` (probabilité softmax réelle) | ✅ Oui (`5 %` à `95 %`) |
 | **YOLO (ONNX)** | Deep Learning | *Non installé* | — | *Affiché explicitement comme absent* | — |
 
-> **Suppression Non-Maximale (NMS) personnalisée :** `detector.ts` intègre une NMS indépendante du signe (`iou_threshold = 0.4`), ce qui permet de traiter les scores SVM négatifs sans les éliminer arbitrairement.
+> **Suppression Non-Maximale (NMS) personnalisée :** `detector.ts` intègre un algorithme NMS indépendant du signe (`iou_threshold = 0.4`), ce qui permet de traiter les scores de décision SVM négatifs sans les éliminer arbitrairement.
 
 ---
 
 <a id="architecture-technique"></a>
-### Architecture Technique et Pipeline d'Analyse
+## Architecture Technique et Pipeline d'Analyse
 
-Le backend Node.js / TypeScript (`server.ts`) expose une API REST haute performance alimentée par le moteur `detector.ts` :
+Le backend Node.js / TypeScript (`server.ts`) expose une API REST haute performance alimentée par le moteur modulaire `detector.ts` :
 
 ```mermaid
 flowchart TB
@@ -171,46 +161,46 @@ flowchart TB
 ---
 
 <a id="entrainement-vs-inference--google-colab"></a>
-### Entraînement vs Inférence & Google Colab
+## Entraînement vs Inférence & Google Colab
 
 Le projet illustre le découplage standard de l'ingénierie IA :
 
 - **Phase d'Entraînement (Hors ligne / Cloud) :** Illustrée dans [`colab/RobotVisionAI_Colab.ipynb`](colab/RobotVisionAI_Colab.ipynb) avec TensorFlow et Keras sur GPU Google Colab. Un apprentissage par transfert (*Transfer Learning*) est réalisé sur la base MobileNetV2 pour classifier des données d'exemple avec sauvegarde au format `.keras`.
-- **Phase d'Inférence (Temps Réel / Embarqué) :** Réalisée sans dépendance d'entraînement lourde au runtime, grâce à l'exécution directe du modèle SSD MobileNet V2 gelé.
+- **Phase d'Inférence (Temps Réel / Production) :** Réalisée sans dépendance d'entraînement lourde au runtime, grâce à l'exécution directe du modèle SSD MobileNet V2 gelé.
 
 ---
 
-<a id="fonctionnalites-de-linterface-utilisateur"></a>
-### Fonctionnalités de l'Interface Utilisateur
+<a id="interface-utilisateur"></a>
+## Fonctionnalités de l'Interface Utilisateur
 
 - **Aperçu et Comparateur Visuel :** Bascule *Original / Annoté* avec curseur glissant (*split-slider*) basé sur `clip-path` pour comparer les pixels source avec les détections.
 - **Détection Continue :** Traitement automatique à cadence régulée (~2 analyses par seconde) pour préserver le CPU tout en conservant une fluidité d'affichage optimale sur flux vidéo ou webcam.
 - **Exportations Multi-Formats :**
   - Image annotée en haute résolution (`PNG`).
-  - Rapport structuré avec boîtes et scores étalonnés (`JSON`).
+  - Rapport structuré avec boîtes englobantes et scores étalonnés (`JSON`).
   - Tableau tabulaire prêt pour l'analyse de données (`CSV`).
 - **Télémétrie & Statistiques :** Compteur total d'analyses, cumul des détections, calcul du temps moyen d'inférence en millisecondes, FPS réel du flux vidéo et histogramme dynamique des 12 dernières inférences dessiné sur `<canvas>`.
 
 ---
 
 <a id="galerie-decrans--mesures"></a>
-### Galerie d'Écrans & Mesures
+## Galerie d'Écrans & Mesures Expérimentales
 
-#### Détection Classique (Haar) vs Deep Learning (SSD MobileNet V2)
+### Détection Classique (Haar) vs Deep Learning (SSD MobileNet V2)
 
 | Mode Classique OpenCV (Haar Cascades) | Mode Deep Learning (SSD MobileNet V2) |
 | :---: | :---: |
 | <img src="docs/images/interface_classique.jpg" alt="Interface mode classique" width="100%" /> | <img src="docs/images/interface_dnn.jpg" alt="Interface mode DNN" width="100%" /> |
 | *Détection d'un visage et des yeux sur `exemple_visage.jpg`* | *Détection de 2 personnes avec probabilités (98.4 % et 61.3 %)* |
 
-#### Détection sur Flux Vidéo Continu & Statistiques de Performance
+### Détection sur Flux Vidéo Continu & Statistiques de Performance
 
 | Détection Vidéo en Continu | Panneau Statistiques & Historique |
 | :---: | :---: |
 | <img src="docs/images/interface_video.jpg" alt="Détection vidéo continue" width="100%" /> | <img src="docs/images/interface_statistiques.jpg" alt="Statistiques et historique" width="100%" /> |
 | *Overlay dynamique des boîtes sur flux vidéo WebM en boucle* | *Moyenne d'inférence, FPS, historique et graphique à barres* |
 
-#### Métriques d'Inférence Mesurées & Couverture de Validation
+### Métriques d'Inférence Mesurées & Couverture de Validation
 
 | Temps d'Inférence SSD MobileNet V2 (10 exécutions, 640×480) | Couverture des Tests et Vérifications Statiques |
 | :---: | :---: |
@@ -278,7 +268,7 @@ L'application démarre immédiatement sur :
 
 ```text
 robotique/
-├── README.md                              # Documentation principale du dépôt
+├── README.md                              # Documentation principale du dépôt (RobotVision AI)
 ├── package.json                           # Dépendances Node.js et scripts npm
 ├── tsconfig.json                          # Configuration du compilateur TypeScript
 ├── server.ts                              # Serveur Express & API REST (port 3000)
@@ -333,14 +323,14 @@ robotique/
 <a id="perspectives--evolutions-futures"></a>
 ## Perspectives & Évolutions Futures
 
-1. **Intégration Complète du Robot Mobile (Projet 01) :**
-   - Implémentation du moteur de simulation 2D en TypeScript/Canvas ou Python avec affichage des trajectoires d'odométrie, des vitesses $v(t)$, $\omega(t)$ et des cônes de détection capteurs.
-2. **Couplage Vision ↔ Navigation Robotique :**
-   - Interfaçage des boîtes englobantes détectées par RobotVisionAI avec l'algorithme d'évitement d'obstacles du robot différentiel (*Vector Field Histogram* ou *Dynamic Window Approach*).
-3. **Suivi d'Objets Multi-Images (*Tracking*) :**
-   - Intégration d'un filtre de Kalman et de l'algorithme SORT / ByteTrack pour attribuer des identifiants continus aux cibles mobiles entre les frames vidéo.
-4. **Accélération Matérielle WebGL / WebGPU :**
-   - Exploitation du backend WebGL ou WebGPU de TensorFlow.js pour réduire la latence d'inférence en direct sous les 30 ms sur GPU standard.
+1. **Suivi d'Objets Multi-Images (*Tracking*) :**
+   - Intégration d'un filtre de Kalman et de l'algorithme SORT / ByteTrack pour attribuer des identifiants continus (`ID`) aux cibles mobiles entre les frames vidéo successives.
+2. **Accélération Matérielle WebGL / WebGPU :**
+   - Exploitation du backend WebGL ou WebGPU de TensorFlow.js pour réduire la latence d'inférence sous les 30 ms sur processeur graphique.
+3. **Estimation de Poses et Points Clés (*Pose Estimation*) :**
+   - Déploiement d'un modèle PoseNet ou MoveNet pour détecter l'orientation squelettique corporelle et les gestes des utilisateurs.
+4. **Optimisation Embarquée (Export ONNX / TensorRT) :**
+   - Conversion des graphes TensorFlow vers ONNX Runtime et quantification FP16/INT8 pour déploiement direct sur cartes accélératrices embarquées (Nvidia Jetson, Raspberry Pi AI Kit).
 
 ---
 
@@ -360,5 +350,5 @@ robotique/
 ---
 
 <div align="center">
-  <sub>Robotique &amp; Artificial Intelligence • Université Moulay Ismaïl • Année Universitaire 2026 – 2027</sub>
+  <sub>RobotVision AI • Université Moulay Ismaïl • Année Universitaire 2026 – 2027</sub>
 </div>
